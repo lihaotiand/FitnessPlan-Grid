@@ -9,7 +9,7 @@ DEFAULT_POOL = [
     ("Easy Run", 30, "easy"),
     ("Tempo Run", 40, "moderate"),
     ("Long Run", 75, "moderate"),
-    ("Rest", 0, "easy"),
+    ("Rest", 0, "easy"),  # zero duration denotes explicit rest day
     ("Yoga", 30, "easy"),
     ("Strength Upper", 35, "moderate"),
     ("Strength Lower", 35, "moderate"),
@@ -42,4 +42,3 @@ def generate_week(week_start: date, pool: List[tuple] | None = None, rng: random
         days.append(PlanDay(date=_to_iso(day_date), activities=acts))
 
     return PlanWeek(week_start=_to_iso(week_start), days=days)
-
