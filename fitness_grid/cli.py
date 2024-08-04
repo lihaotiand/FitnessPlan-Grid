@@ -10,6 +10,7 @@ def parse_args(argv):
     p = argparse.ArgumentParser(description="Generate a weekly fitness plan grid")
     p.add_argument("--week-start", help="ISO date within the desired week (YYYY-MM-DD)")
     p.add_argument("--seed", type=int, default=None, help="Random seed for reproducibility")
+    p.add_argument("--markdown", action="store_true", help="Output markdown instead of plain text")
     return p.parse_args(argv)
 
 
@@ -35,9 +36,12 @@ def main(argv=None):
     when = datetime.fromisoformat(args.week_start).date() if args.week_start else datetime.utcnow().date()
     week_start = monday_on_or_before(when)
     w = generate_week(week_start=week_start, rng=rng)
-    print(render_week(w))
+    if args.markdown:
+        from .format_md import to_markdown
+        print(to_markdown(w), end="")
+    else:
+        print(render_week(w))
 
 
 if __name__ == "__main__":
     main()
-
