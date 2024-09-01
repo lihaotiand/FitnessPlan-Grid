@@ -12,6 +12,7 @@ This repo includes a lightweight planner core, a CLI to print a weekly schedule,
 ## Quick peek
 ```
 python -m fitness_grid.cli --seed 123 --week-start 2024-07-15
+python -m fitness_grid.cli --seed 42 --week-start 2024-07-22 --markdown > week.md
 ```
 
 ## Roadmap (sketch)
@@ -20,4 +21,3 @@ python -m fitness_grid.cli --seed 123 --week-start 2024-07-15
 - v0.2: templates (strength, cardio, mixed)
 - v0.3: export (markdown)
 - v0.4: basic tests
-
