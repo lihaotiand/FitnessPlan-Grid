@@ -1,0 +1,11 @@
+[project]
+name = "fitness-grid"
+version = "0.0.1"
+description = "Simple weekly fitness plan grid generator"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
+
